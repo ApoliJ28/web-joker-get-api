@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApiJoker Generator</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Api<span>Joker</span></h1>
+        <p class="subtitle">Ingresa tu nombre y prepárate para reír</p>
+
+        <form action="/" method="POST">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    name="nombre" 
+                    placeholder="Ej: Roberto" 
+                    autocomplete="off" 
+                    value="<%= locals.nombre ? nombre : '' %>"
+                    required
+                >
+                <button type="submit">
+                    <i class="fa-solid fa-face-laugh-squint"></i> ¡Dalee!
+                </button>
+            </div>
+        </form>
+
+        <% if (locals.error) { %>
+            <div class="joke-box" style="border-left-color: #ef4444; background-color: #fef2f2;">
+                <h3 style="color: #ef4444;">Ups...</h3>
+                <p class="joke-content"><%= error %></p>
+            </div>
+        <% } %>
+
+        <% if (locals.chiste) { %>
+            <div class="joke-box">
+                <h3><%= locals.nombre ? `Para ${nombre}:` : 'Aquí tienes:' %></h3>
+                
+                <p class="joke-content"><%= chiste %></p>
+            </div>
+        <% } %>
+
+    </div>
+
+</body>
+</html>
